@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Cake Slice Fair</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <h1 id="title"></h1>
+      <header id="top"></header>
+      <div id="time" aria-hidden="true"></div>
+      <p id="order" aria-live="polite"></p>
+      <p id="order-name"></p>
+      <div id="stage">
+        <svg id="cake" viewBox="0 0 400 400" role="img" aria-label="Round cake"></svg>
+      </div>
+      <p id="hint"></p>
+      <div id="slices"></div>
+    </div>
+    <div id="result" hidden>
+      <div class="card">
+        <h2 id="end-title"></h2>
+        <p id="end-why"></p>
+        <p id="end-score"></p>
+        <p id="end-best"></p>
+        <button type="button" id="again"></button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "title": "Cake Slice Fair",
+  "serveWord": "Serve",
+  "serveBtn": "Serve the cut",
+  "again": "Play again",
+  "hint": "Drag the cut and release to serve. Keys 1-9 and 0 match the first buttons. Arrows nudge. Enter serves.",
+  "overTime": "Time is up. The fair is closing.",
+  "overLives": "Out of lives. The cake walk is over.",
+  "best": "Best",
+  "score": "Score",
+  "lives": "Lives",
+  "cut": "Cut",
+  "streak": "Streak",
+  "tooBig": "Too big",
+  "tooSmall": "Too small",
+  "yum": "Just right",
+  "needCut": "Move the cut off the start line",
+  "empty": "0",
+  "served": "Served",
+  "muted": "Muted",
+  "soundOn": "Sound on"
+}
