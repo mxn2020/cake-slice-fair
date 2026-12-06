@@ -105,7 +105,7 @@ button, p, h1, h2, span { font: inherit; }
 }
 #slices {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 8px;
   padding: 8px;
   touch-action: pan-x;
@@ -131,7 +131,7 @@ button:focus-visible {
   outline-offset: 2px;
 }
 #serve { grid-column: 1 / -1; }
-#result {
+#result, #ready {
   position: fixed;
   inset: 0;
   z-index: 5;
@@ -141,8 +141,8 @@ button:focus-visible {
   padding: 16px;
   background: rgb(18 26 43 / 45%);
 }
-#result[hidden] { display: none; }
-#result .card {
+#result[hidden], #ready[hidden] { display: none; }
+#result .card, #ready .card {
   width: min(420px, 100%);
   background: var(--brand-surface);
   border: 1px solid var(--brand-border);
@@ -150,13 +150,21 @@ button:focus-visible {
   padding: 16px;
   text-align: center;
 }
-#result h2 { margin: 0 0 8px; font-size: 22px; }
+#result h2, #ready h2 { margin: 0 0 8px; font-size: 22px; }
 #result p { margin: 0 0 8px; color: var(--brand-muted); }
+#end-stars { color: #e7a900 !important; font-size: 34px; letter-spacing: 6px; margin: 0 0 4px !important; }
+#steps { margin: 0 0 8px; padding-inline-start: 22px; text-align: start; color: var(--brand-text); display: grid; gap: 8px; }
+#start { width: 100%; font-size: 18px; font-weight: 700; min-height: 50px; }
+#hint.quiet { visibility: hidden; }
+#mute { margin-inline-start: auto; padding: 4px 10px; min-width: 44px; background: var(--brand-surface); color: var(--brand-text); border: 1px solid var(--brand-border); font-size: 18px; }
+#top { flex-wrap: nowrap; align-items: center; }
+#top span { white-space: nowrap; }
 #end-score { color: var(--brand-text); font-size: 20px; }
 #again { width: 100%; margin-top: 8px; }
-@media (min-width: 720px) {
-  #slices { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  #order { font-size: 36px; }
+@media (max-width: 560px) {
+  #best, #cut { display: none; }
+  #slices { gap: 6px; padding: 6px; }
+  #slices button { padding: 8px 2px; font-size: 15px; }
 }
 @media (max-width: 380px) {
   #title { font-size: 16px; }
@@ -173,4 +181,30 @@ button:focus-visible {
   }
   #slices button { flex: 0 0 auto; min-width: 64px; }
   #serve { grid-column: auto; }
+}
+
+/* Desktop and tablet landscape: the cake fills the left, the controls sit in a column on the right (16:9). */
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  #app {
+    max-width: none;
+    margin: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 460px;
+    grid-template-rows: auto auto auto auto auto auto 1fr;
+    grid-template-areas: "stage title" "stage top" "stage time" "stage order" "stage name" "stage hint" "stage slices";
+    column-gap: 16px;
+    padding-inline-end: 16px;
+  }
+  #stage { grid-area: stage; padding: 12px; }
+  #title { grid-area: title; font-size: 26px; margin-top: 16px; }
+  #top { grid-area: top; }
+  #top { flex-wrap: wrap; }
+  #top span { font-size: 16px; padding: 6px 10px; }
+  #time { grid-area: time; }
+  #order { grid-area: order; font-size: 52px; margin-top: 18px; }
+  #order-name { grid-area: name; font-size: 20px; }
+  #hint { grid-area: hint; font-size: 16px; margin-top: 10px; min-height: 3em; }
+  #slices { grid-area: slices; align-self: end; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 8px 8px 20px; }
+  #slices button { min-height: 60px; font-size: 22px; }
+  #serve { min-height: 64px !important; }
 }

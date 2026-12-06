@@ -1,5 +1,5 @@
 import { unlock } from "../audio/tones";
-import { restart, stepsFromPointer } from "../sim/rules";
+import { begin, restart, stepsFromPointer } from "../sim/rules";
 import type { GameState } from "../sim/types";
 import { commit } from "./commit";
 import { onKey } from "./keys";
@@ -18,6 +18,10 @@ export function bindInput(state: GameState, onChange: () => void): void {
     throw new Error("Missing again");
   }
   bindPointer(stage, state, onChange);
+  document.querySelector("#start")?.addEventListener("click", () => {
+    begin(state, performance.now());
+    onChange();
+  });
   slices.addEventListener("click", (event) => {
     onSlice(event, state, onChange);
   });

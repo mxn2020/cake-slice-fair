@@ -3,7 +3,7 @@
   "serveWord": "Serve",
   "serveBtn": "Serve the cut",
   "again": "Play again",
-  "hint": "Drag the cut and release to serve. Keys 1-9 and 0 match the first buttons. Arrows nudge. Enter serves.",
+  "hint": "Drag the cut and let go to serve. Keys 1-6 pick a size, arrows nudge, Enter serves.",
   "overTime": "Time is up. The fair is closing.",
   "overLives": "Out of lives. The cake walk is over.",
   "best": "Best",
@@ -18,5 +18,12 @@
   "empty": "0",
   "served": "Served",
   "muted": "Muted",
-  "soundOn": "Sound on"
+  "soundOn": "Sound on",
+  "start": "Start",
+  "step1": "Read the order at the top, like Serve 1/4.",
+  "step2": "Drag around the cake (or tap a size) to cut that fraction, then let go.",
+  "step3": "Cut exactly right to build a streak. Three misses or no time ends the fair.",
+  "stars": "Stars",
+  "soundOff": "Sound off",
+  "muteLabel": "Sound"
 }
