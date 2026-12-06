@@ -3,5 +3,12 @@
   "seconds": 45,
   "points": 100,
   "streakBonus": 25,
-  "steps": 24
+  "steps": 24,
+  "stars": [
+    600,
+    1500,
+    3000
+  ],
+  "easyFirst": 5,
+  "hintMs": 5000
 }

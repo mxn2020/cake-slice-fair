@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="theme-color" content="#f4f8fe" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
     <title>Cake Slice Fair</title>
     <link rel="stylesheet" href="/src/style.css" />
@@ -19,10 +20,18 @@
       <p id="hint"></p>
       <div id="slices"></div>
     </div>
-    <div id="result" hidden>
+    <div id="ready" class="overlay">
+      <div class="card">
+        <h2 id="ready-title"></h2>
+        <ol id="steps"></ol>
+        <button type="button" id="start"></button>
+      </div>
+    </div>
+    <div id="result" class="overlay" hidden>
       <div class="card">
         <h2 id="end-title"></h2>
         <p id="end-why"></p>
+        <p id="end-stars" aria-live="polite"></p>
         <p id="end-score"></p>
         <p id="end-best"></p>
         <button type="button" id="again"></button>

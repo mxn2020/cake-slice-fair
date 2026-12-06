@@ -1,6 +1,7 @@
 import { config } from "../sim/config";
 import { labelForSteps, targetSteps } from "../sim/rules";
 import type { GameState } from "../sim/types";
+import { onMuteClick } from "./mute";
 
 function must(id: string): HTMLElement {
   const node = document.querySelector(id);
@@ -19,11 +20,16 @@ export function mountHud(): void {
   addStat(top, "streak");
   addStat(top, "cut");
   addStat(top, "clock");
+  const mute = document.createElement("button");
+  mute.type = "button";
+  mute.id = "mute";
+  top.appendChild(mute);
+  onMuteClick(mute);
   const fill = document.createElement("span");
   fill.id = "time-fill";
   must("#time").appendChild(fill);
   const slices = must("#slices");
-  const list = config.orders.list;
+  const list = config.orders.list.filter((o) => o.easy);
   for (let i = 0; i < list.length; i += 1) {
     const item = list[i];
     if (!item) {
@@ -33,11 +39,7 @@ export function mountHud(): void {
     btn.type = "button";
     btn.dataset.steps = String(targetSteps(item));
     btn.textContent = item.label;
-    const key = i < 9 ? String(i + 1) : "";
-    const pad = i === 9 ? "0" : key;
-    if (pad) {
-      btn.dataset.key = pad;
-    }
+    btn.dataset.key = String(i + 1);
     slices.appendChild(btn);
   }
   const serve = document.createElement("button");
@@ -47,6 +49,13 @@ export function mountHud(): void {
   serve.textContent = config.texts.serveBtn;
   slices.appendChild(serve);
   must("#again").textContent = config.texts.again;
+  must("#ready-title").textContent = config.texts.title;
+  must("#start").textContent = config.texts.start;
+  for (const k of ["step1", "step2", "step3"] as const) {
+    const li = document.createElement("li");
+    li.textContent = config.texts[k];
+    must("#steps").appendChild(li);
+  }
 }
 
 export function paintHud(state: GameState, now: number): void {
@@ -73,7 +82,13 @@ export function paintHud(state: GameState, now: number): void {
   order.classList.toggle("bad", hot && state.flash === "bad");
   must("#order-name").textContent = state.order.name;
   const hint = must("#hint");
-  hint.textContent = hot && state.note ? state.note : config.texts.hint;
+  const early = now < state.hintUntil && state.phase === "play";
+  hint.textContent = hot && state.note ? state.note : early ? config.texts.hint : "";
+  hint.classList.toggle("quiet", !hint.textContent);
+  must("#ready").hidden = state.phase !== "ready";
+  const m = must("#mute");
+  m.textContent = state.mute ? "🔇" : "🔊";
+  m.setAttribute("aria-label", state.mute ? config.texts.soundOff : config.texts.soundOn);
   paintButtons(state);
   paintResult(state);
 }
@@ -103,6 +118,8 @@ function paintResult(state: GameState): void {
   const why = state.endedBy === "lives" ? config.texts.overLives : config.texts.overTime;
   must("#end-why").textContent = why;
   const served = `${config.texts.served} ${state.served}`;
+  const stars = starsFor(state.score);
+  must("#end-stars").textContent = "★".repeat(stars) + "☆".repeat(3 - stars);
   must("#end-score").textContent = `${config.texts.score} ${state.score} · ${served}`;
   must("#end-best").textContent = `${config.texts.best} ${state.best}`;
 }
@@ -121,4 +138,9 @@ function addStat(parent: HTMLElement, id: string): void {
   const span = document.createElement("span");
   span.id = id;
   parent.appendChild(span);
+}
+
+/** 0-3 stars from the score thresholds in config/fair.json. */
+export function starsFor(score: number): number {
+  return config.fair.stars.filter((t) => score >= t).length;
 }

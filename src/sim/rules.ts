@@ -17,8 +17,9 @@ export function labelForSteps(steps: number): string {
   return `${num}/${out}`;
 }
 
-export function freshOrder(prev: Order | null, rng: () => number): Order {
-  const list = config.orders.list;
+export function freshOrder(prev: Order | null, rng: () => number, served = 99): Order {
+  const all = config.orders.list;
+  const list = served < config.fair.easyFirst ? all.filter((o) => o.easy) : all;
   const first = list[0];
   if (!first) {
     throw new Error("No orders");
@@ -43,13 +44,13 @@ export function freshOrder(prev: Order | null, rng: () => number): Order {
 export function createGame(best: number, plays: number): GameState {
   return {
     version: SAVE_VERSION,
-    phase: "play",
+    phase: "ready",
     score: 0,
     best,
     lives: config.fair.lives,
     streak: 0,
     leftMs: config.fair.seconds * 1000,
-    order: freshOrder(null, Math.random),
+    order: freshOrder(null, Math.random, 0),
     cutSteps: 0,
     flash: "none",
     flashUntil: 0,
@@ -58,12 +59,26 @@ export function createGame(best: number, plays: number): GameState {
     mute: false,
     endedBy: "time",
     note: "",
+    hintUntil: 0,
+    servedSteps: 0,
+    servedAt: -1e9,
   };
+}
+
+/** Leave the start card: the clock only runs from here. */
+export function begin(state: GameState, now: number): void {
+  if (state.phase === "ready") {
+    state.phase = "play";
+  }
+  state.hintUntil = now + config.fair.hintMs;
 }
 
 export function restart(state: GameState): void {
   const next = createGame(state.best, state.plays);
-  state.phase = next.phase;
+  state.phase = "play";
+  state.hintUntil = performance.now() + config.fair.hintMs;
+  state.servedSteps = 0;
+  state.servedAt = -1e9;
   state.score = next.score;
   state.lives = next.lives;
   state.streak = next.streak;
@@ -112,7 +127,9 @@ export function serve(state: GameState, steps: number, now: number): Flash {
     state.served += 1;
     state.flash = "ok";
     state.note = config.texts.yum;
-    state.order = freshOrder(state.order, Math.random);
+    state.order = freshOrder(state.order, Math.random, state.served);
+    state.servedSteps = steps;
+    state.servedAt = now;
     if (state.score > state.best) {
       state.best = state.score;
     }
@@ -120,6 +137,8 @@ export function serve(state: GameState, steps: number, now: number): Flash {
     state.streak = 0;
     state.lives -= 1;
     state.flash = "bad";
+    state.servedSteps = steps;
+    state.servedAt = now;
     state.note = steps > want ? config.texts.tooBig : config.texts.tooSmall;
     if (state.lives <= 0) {
       endGame(state, "lives");

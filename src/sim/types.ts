@@ -1,6 +1,6 @@
 export const SAVE_VERSION = 1;
 
-export type Phase = "play" | "over";
+export type Phase = "ready" | "play" | "over";
 
 export type EndReason = "time" | "lives";
 
@@ -30,4 +30,7 @@ export interface GameState {
   mute: boolean;
   endedBy: EndReason;
   note: string;
+  hintUntil: number;
+  servedSteps: number;
+  servedAt: number;
 }

@@ -1,5 +1,5 @@
 import { config } from "../sim/config";
-import { nudge, restart } from "../sim/rules";
+import { begin, nudge, restart } from "../sim/rules";
 import type { GameState } from "../sim/types";
 import { commit } from "./commit";
 
@@ -9,6 +9,14 @@ export function onKey(event: KeyboardEvent, state: GameState, onChange: () => vo
     state.note = state.mute ? config.texts.muted : config.texts.soundOn;
     state.flashUntil = performance.now() + 700;
     onChange();
+    return;
+  }
+  if (state.phase === "ready") {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      begin(state, performance.now());
+      onChange();
+    }
     return;
   }
   if (state.phase === "play" && event.target instanceof HTMLButtonElement) {

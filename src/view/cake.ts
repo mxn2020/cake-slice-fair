@@ -23,7 +23,7 @@ export function mountCake(svg: SVGSVGElement): void {
   rim.setAttribute("stroke", config.palette.cut);
   rim.setAttribute("stroke-width", "3");
   styleLine(addLine(svg, "start-line"), config.palette.start, "6");
-  styleLine(addLine(svg, "cut"), config.palette.cut, "4");
+  styleLine(addLine(svg, "cut-line"), config.palette.cut, "4");
   tag(svg, 6, "1/4");
   tag(svg, 12, "1/2");
   tag(svg, 18, "3/4");
@@ -31,7 +31,7 @@ export function mountCake(svg: SVGSVGElement): void {
 
 export function paintCake(state: GameState, now: number): void {
   const wedge = document.querySelector("#wedge");
-  const cut = document.querySelector("#cut");
+  const cut = document.querySelector("#cut-line");
   const start = document.querySelector("#start-line");
   const svg = document.querySelector("#cake");
   if (!(wedge instanceof SVGPathElement) || !(cut instanceof SVGLineElement)) {
@@ -42,8 +42,19 @@ export function paintCake(state: GameState, now: number): void {
   }
   placeLine(start, 0);
   placeLine(cut, state.cutSteps);
-  wedge.setAttribute("d", wedgePath(state.cutSteps));
   const hot = now < state.flashUntil;
+  const fly = hot && state.flash !== "none" && now - state.servedAt < 600;
+  wedge.setAttribute("d", wedgePath(fly ? state.servedSteps : state.cutSteps));
+  if (fly) {
+    const p = Math.min(1, (now - state.servedAt) / 500);
+    const mid = ((state.servedSteps / config.fair.steps) * Math.PI);
+    const dist = state.flash === "ok" ? p * 70 : 0;
+    wedge.setAttribute("transform", `translate(${Math.sin(mid) * dist} ${-Math.cos(mid) * dist})`);
+    wedge.setAttribute("opacity", String(state.flash === "ok" ? 0.7 * (1 - p * 0.7) : 0.7));
+  } else {
+    wedge.removeAttribute("transform");
+    wedge.setAttribute("opacity", "0.55");
+  }
   if (hot && state.flash === "bad") {
     wedge.setAttribute("fill", config.palette.bad);
   } else if (hot && state.flash === "ok") {
@@ -125,15 +136,17 @@ function sprinkles(svg: SVGSVGElement): void {
 }
 
 function tag(svg: SVGSVGElement, steps: number, text: string): void {
-  const p = point(steps, 174);
+  const p = point(steps, 82);
   const el = document.createElementNS(NS, "text");
   el.setAttribute("x", String(p.x));
   el.setAttribute("y", String(p.y));
   el.setAttribute("text-anchor", "middle");
   el.setAttribute("dominant-baseline", "middle");
-  el.setAttribute("font-size", "13");
+  el.setAttribute("font-size", "22");
+  el.setAttribute("font-weight", "700");
   el.setAttribute("font-family", "Inter, Helvetica Neue, Arial, sans-serif");
   el.setAttribute("fill", config.palette.cut);
+  el.setAttribute("opacity", "0.55");
   el.textContent = text;
   svg.appendChild(el);
 }
