@@ -1,16 +1,10 @@
 {
   "list": [
     { "num": 1, "den": 8, "label": "1/8", "name": "a thin eighth" },
-    { "num": 1, "den": 6, "label": "1/6", "name": "one sixth" },
     { "num": 1, "den": 4, "label": "1/4", "name": "a quarter" },
     { "num": 1, "den": 3, "label": "1/3", "name": "one third" },
-    { "num": 3, "den": 8, "label": "3/8", "name": "three eighths" },
     { "num": 1, "den": 2, "label": "1/2", "name": "half the cake" },
-    { "num": 5, "den": 8, "label": "5/8", "name": "five eighths" },
     { "num": 2, "den": 3, "label": "2/3", "name": "two thirds" },
-    { "num": 3, "den": 4, "label": "3/4", "name": "three quarters" },
-    { "num": 5, "den": 6, "label": "5/6", "name": "five sixths" },
-    { "num": 7, "den": 8, "label": "7/8", "name": "seven eighths" },
-    { "num": 1, "den": 12, "label": "1/12", "name": "one twelfth" }
+    { "num": 3, "den": 4, "label": "3/4", "name": "three quarters" }
   ]
 }

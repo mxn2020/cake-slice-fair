@@ -1,14 +1,22 @@
-import { config } from "../sim/config";
-import { nudge, restart } from "../sim/rules";
+import { begin, nudge, restart, toggleMute } from "../sim/rules";
 import type { GameState } from "../sim/types";
 import { commit } from "./commit";
 
 export function onKey(event: KeyboardEvent, state: GameState, onChange: () => void): void {
   if (event.key === "m" || event.key === "M") {
-    state.mute = !state.mute;
-    state.note = state.mute ? config.texts.muted : config.texts.soundOn;
-    state.flashUntil = performance.now() + 700;
+    toggleMute(state, performance.now());
     onChange();
+    return;
+  }
+  if (state.phase === "gate") {
+    if (event.key === "Enter" || event.key === " ") {
+      if (event.target instanceof HTMLButtonElement) {
+        return;
+      }
+      event.preventDefault();
+      begin(state, performance.now());
+      onChange();
+    }
     return;
   }
   if (state.phase === "play" && event.target instanceof HTMLButtonElement) {

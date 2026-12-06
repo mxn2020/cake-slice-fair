@@ -1,7 +1,15 @@
 {
   "lives": 3,
-  "seconds": 45,
+  "seconds": 60,
   "points": 100,
   "streakBonus": 25,
-  "steps": 24
+  "steps": 24,
+  "goal": 3,
+  "hintMs": 5000,
+  "flashMs": 650,
+  "sliceMs": 480,
+  "star2Lives": 2,
+  "star3Lives": 3,
+  "level": 1,
+  "openingIndex": 3
 }

@@ -1,6 +1,7 @@
 import { unlock } from "../audio/tones";
-import { restart, stepsFromPointer } from "../sim/rules";
+import { begin, restart, stepsFromPointer, toggleMute } from "../sim/rules";
 import type { GameState } from "../sim/types";
+import { CX, CY } from "../view/geom";
 import { commit } from "./commit";
 import { onKey } from "./keys";
 
@@ -8,30 +9,37 @@ export function bindInput(state: GameState, onChange: () => void): void {
   const stage = document.querySelector("#stage");
   const slices = document.querySelector("#slices");
   const again = document.querySelector("#again");
-  if (!(stage instanceof HTMLElement)) {
+  const start = document.querySelector("#start");
+  const mute = document.querySelector("#mute");
+  if (!(stage instanceof HTMLElement) || !(slices instanceof HTMLElement)) {
     throw new Error("Missing stage");
   }
-  if (!(slices instanceof HTMLElement)) {
-    throw new Error("Missing slices");
+  if (!(again instanceof HTMLButtonElement) || !(start instanceof HTMLButtonElement)) {
+    throw new Error("Missing cards");
   }
-  if (!(again instanceof HTMLButtonElement)) {
-    throw new Error("Missing again");
+  if (!(mute instanceof HTMLButtonElement)) {
+    throw new Error("Missing mute");
   }
   bindPointer(stage, state, onChange);
   slices.addEventListener("click", (event) => {
     onSlice(event, state, onChange);
   });
+  start.addEventListener("click", () => {
+    begin(state, performance.now());
+    onChange();
+  });
   again.addEventListener("click", () => {
     restart(state);
+    onChange();
+  });
+  mute.addEventListener("click", () => {
+    toggleMute(state, performance.now());
     onChange();
   });
   window.addEventListener("keydown", (event) => {
     onKey(event, state, onChange);
   });
   window.addEventListener("pointerdown", () => {
-    unlock();
-  });
-  window.addEventListener("keydown", () => {
     unlock();
   });
 }
@@ -41,11 +49,7 @@ function onSlice(event: Event, state: GameState, onChange: () => void): void {
   if (!(target instanceof HTMLButtonElement)) {
     return;
   }
-  if (state.phase !== "play") {
-    return;
-  }
-  if (target.id === "serve") {
-    commit(state, state.cutSteps, onChange);
+  if (state.phase !== "play" || state.paused || state.sliceLeftMs > 0) {
     return;
   }
   const raw = target.dataset.steps;
@@ -68,7 +72,7 @@ function bindPointer(stage: HTMLElement, state: GameState, onChange: () => void)
     event.preventDefault();
   });
   stage.addEventListener("pointerdown", (event) => {
-    if (state.phase !== "play") {
+    if (state.phase !== "play" || state.paused || state.sliceLeftMs > 0) {
       return;
     }
     dragging = true;
@@ -111,7 +115,8 @@ function readSteps(svg: SVGSVGElement, clientX: number, clientY: number): number
   const rect = svg.getBoundingClientRect();
   const width = rect.width || 1;
   const height = rect.height || 1;
-  const x = ((clientX - rect.left) / width) * 400 - 200;
-  const y = ((clientY - rect.top) / height) * 400 - 200;
+  const box = svg.viewBox.baseVal;
+  const x = box.x + ((clientX - rect.left) / width) * box.width - CX;
+  const y = box.y + ((clientY - rect.top) / height) * box.height - CY;
   return stepsFromPointer(x, y);
 }

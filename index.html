@@ -8,24 +8,38 @@
   </head>
   <body>
     <div id="app">
-      <h1 id="title"></h1>
-      <header id="top"></header>
-      <div id="time" aria-hidden="true"></div>
-      <p id="order" aria-live="polite"></p>
-      <p id="order-name"></p>
-      <div id="stage">
-        <svg id="cake" viewBox="0 0 400 400" role="img" aria-label="Round cake"></svg>
+      <header id="top">
+        <h1 id="title"></h1>
+        <div id="stats"></div>
+        <button type="button" id="mute"></button>
+      </header>
+      <div id="order-wrap">
+        <p id="order" aria-live="polite"></p>
+        <p id="order-name"></p>
       </div>
-      <p id="hint"></p>
-      <div id="slices"></div>
-    </div>
-    <div id="result" hidden>
-      <div class="card">
-        <h2 id="end-title"></h2>
-        <p id="end-why"></p>
-        <p id="end-score"></p>
-        <p id="end-best"></p>
-        <button type="button" id="again"></button>
+      <div id="stage">
+        <svg id="cake" viewBox="-40 -40 480 480" role="img" aria-label="Round cake"></svg>
+      </div>
+      <div id="dock">
+        <p id="hint" hidden></p>
+        <div id="slices"></div>
+        <section id="gate-card" class="card">
+          <h2 id="gate-title"></h2>
+          <ol>
+            <li id="step-1"></li>
+            <li id="step-2"></li>
+            <li id="step-3"></li>
+          </ol>
+          <button type="button" id="start"></button>
+        </section>
+        <section id="result" class="card" hidden>
+          <h2 id="end-title"></h2>
+          <p id="stars"></p>
+          <p id="end-why"></p>
+          <p id="end-score"></p>
+          <p id="end-best"></p>
+          <button type="button" id="again"></button>
+        </section>
       </div>
     </div>
     <script type="module" src="/src/main.ts"></script>

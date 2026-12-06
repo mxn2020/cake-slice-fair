@@ -1,8 +1,8 @@
 export const SAVE_VERSION = 1;
 
-export type Phase = "play" | "over";
+export type Phase = "gate" | "play" | "over";
 
-export type EndReason = "time" | "lives";
+export type EndReason = "time" | "lives" | "clear";
 
 export type Flash = "ok" | "bad" | "none";
 
@@ -30,4 +30,8 @@ export interface GameState {
   mute: boolean;
   endedBy: EndReason;
   note: string;
+  paused: boolean;
+  hintUntil: number;
+  sliceLeftMs: number;
+  sliceSteps: number;
 }

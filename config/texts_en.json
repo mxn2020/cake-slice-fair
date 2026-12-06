@@ -1,11 +1,11 @@
 {
   "title": "Cake Slice Fair",
   "serveWord": "Serve",
-  "serveBtn": "Serve the cut",
   "again": "Play again",
-  "hint": "Drag the cut and release to serve. Keys 1-9 and 0 match the first buttons. Arrows nudge. Enter serves.",
+  "hint": "Drag the cut and release, or tap a fraction. Three slices clear the round.",
   "overTime": "Time is up. The fair is closing.",
   "overLives": "Out of lives. The cake walk is over.",
+  "cleared": "Three slices served.",
   "best": "Best",
   "score": "Score",
   "lives": "Lives",
@@ -18,5 +18,11 @@
   "empty": "0",
   "served": "Served",
   "muted": "Muted",
-  "soundOn": "Sound on"
+  "soundOn": "Sound on",
+  "startTitle": "Slice the order",
+  "step1": "Read the fraction.",
+  "step2": "Drag the knife, or tap one of the six slices.",
+  "step3": "Serve three correct slices before time runs out.",
+  "startBtn": "Start",
+  "paused": "Paused"
 }
